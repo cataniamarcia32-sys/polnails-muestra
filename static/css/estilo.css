@@ -1,0 +1,1615 @@
+/* =========================================================
+   POLNAILS — Estilo "Clásico"
+   Paleta tomada del logo: crema, dorado y negro.
+   ========================================================= */
+
+:root {
+  --crema: #EADBCC;         /* encabezado, pie y recuadros (un poco más oscuro que el fondo) */
+  --crema-claro: #F3E9DF;   /* fondo general */
+  --dorado: #B8904F;        /* aros del logo */
+  --dorado-claro: #D9BC8C;
+  --negro: #1C1A19;         /* letras del logo */
+  --gris: #6F665F;
+  --verde: #3E7B4F;
+  --rojo: #A63A32;
+  --ambar: #8A5A00;
+  --serif: "Cinzel", Georgia, serif;
+  --sans: "Jost", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 17px;
+  background: var(--crema-claro);
+  color: var(--negro);
+}
+
+h1, h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+h2 { margin-top: 36px; }
+
+a { color: var(--dorado); }
+
+strong { font-weight: 500; }
+
+/* ---------- Encabezado ---------- */
+.encabezado {
+  background: var(--crema);
+  border-bottom: 1px solid var(--dorado-claro);
+  padding: 14px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--negro);
+  text-decoration: none;
+}
+
+.marca .logo { height: 64px; width: auto; display: block; }
+
+.marca-texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.nombre {
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.marca .nombre { font-size: 24px; }
+
+.estrella {
+  font-size: .5em;
+  vertical-align: super;
+  margin-left: 2px;
+}
+
+.bajada {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.bajada::before,
+.bajada::after {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: var(--dorado);
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+.menu a {
+  color: var(--negro);
+  text-decoration: none;
+  font-size: 15px;
+  letter-spacing: 1px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+}
+
+.menu a:hover { border-bottom-color: var(--dorado); }
+
+.contenido {
+  max-width: 880px;
+  margin: 28px auto 60px;
+  padding: 0 16px;
+}
+
+/* ---------- Mensajes ---------- */
+.ok { color: var(--verde); }
+.error { color: var(--rojo); }
+.aviso { color: var(--ambar); }
+
+.mensaje {
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: #fff;
+  border: 1px solid currentColor;
+}
+
+/* ---------- Botones ---------- */
+.boton,
+.formulario button {
+  display: inline-block;
+  padding: 10px 22px;
+  background: var(--dorado);
+  color: #fff;
+  border: 1px solid var(--dorado);
+  border-radius: 30px;
+  font-family: var(--sans);
+  font-size: 15px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+
+.boton:hover,
+.formulario button:hover {
+  background: var(--crema-claro);
+  color: var(--dorado);
+}
+
+.boton.grande {
+  font-size: 17px;
+  padding: 14px 34px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Botón que se ve como un link (para acciones que tienen que ir por POST) */
+button.link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--dorado);
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+}
+
+.volver {
+  text-decoration: none;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+/* ---------- Formularios ---------- */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 360px;
+}
+
+.formulario label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 15px;
+  color: var(--gris);
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+  padding: 9px 10px;
+  font-family: var(--sans);
+  font-size: 16px;
+  color: var(--negro);
+  background: #fff;
+  border: 1px solid var(--dorado-claro);
+  border-radius: 4px;
+}
+
+.formulario textarea { resize: vertical; line-height: 1.4; }
+
+.formulario input:focus,
+.formulario select:focus,
+.formulario textarea:focus {
+  outline: 2px solid var(--dorado-claro);
+  border-color: var(--dorado);
+}
+
+.formulario button { align-self: flex-start; }
+
+.fila {
+  display: flex;
+  gap: 12px;
+}
+
+.dias {
+  border: 1px solid var(--dorado-claro);
+  border-radius: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.dias legend { color: var(--gris); font-size: 15px; }
+
+.formulario label.tilde {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  color: var(--negro);
+}
+
+/* ---------- Tablas del panel ---------- */
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid var(--dorado-claro);
+}
+
+.tabla th,
+.tabla td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--crema);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabla thead th {
+  background: var(--crema);
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.tabla tr.inactivo td { color: #A79E96; }
+
+.tabla tr.cancelado td,
+.tabla tr.ausente td {
+  color: #A79E96;
+}
+
+.tabla tr.cancelado td:not(:last-child) { text-decoration: line-through; }
+
+/* ---------- Tarjetas del panel (mismo estilo que los servicios) ---------- */
+.tarjeta-panel .numero {
+  font-family: var(--serif);
+  font-size: 40px;
+  line-height: 1;
+  color: var(--dorado);
+  margin-bottom: 8px;
+}
+
+/* "A confirmar" con pendientes: resalta en coral para que no se pase */
+.tarjeta-panel.destacada {
+  border-color: #B0533C;
+  background: #FFF7F4;
+}
+
+.tarjeta-panel.destacada .numero { color: #B0533C; }
+
+/* Montos ($) en las tarjetas: un poco más chicos que los números */
+.tarjeta-panel .numero { white-space: nowrap; }
+.tarjeta-panel .numero.monto { font-size: 28px; padding: 6px 0 4px; }
+
+/* ---------- Cajas de números (totales de gastos, balance) ---------- */
+.resumen-numeros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 16px 0 24px;
+}
+
+.numero-caja {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 18px;
+  background: #fff;
+  border: 1px solid var(--dorado-claro);
+}
+
+.numero-caja span {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.numero-caja strong {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.numero-caja.principal {
+  border-color: var(--dorado);
+  outline: 1px solid var(--dorado-claro);
+  outline-offset: -5px;
+}
+
+.numero-caja.principal strong { color: var(--dorado); }
+
+.numero-caja.negativo strong { color: var(--rojo); }
+
+.tabla.simple { border: none; }
+.tabla.simple td, .tabla.simple th { padding: 7px 8px; }
+.tabla .num { text-align: right; white-space: nowrap; }
+
+.etiqueta.insumo { background: #EDE7F3; color: #6B4E8A; }
+.etiqueta.gasto { background: #E6EEF2; color: #3F6475; }
+
+.formulario.en-linea label.ancho { flex: 1 1 260px; }
+
+/* ---------- Pestañas (Día / Semana, filtros de estado) ---------- */
+.pestanas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.pestanas a {
+  padding: 6px 16px;
+  border: 1px solid var(--dorado-claro);
+  border-radius: 30px;
+  background: #fff;
+  color: var(--negro);
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: .5px;
+}
+
+.pestanas a:hover { border-color: var(--dorado); }
+
+.pestanas a.activa {
+  background: var(--dorado);
+  border-color: var(--dorado);
+  color: #fff;
+}
+
+.pestanas a small { opacity: .75; }
+
+.pestanas.chicas a { padding: 4px 12px; font-size: 13px; }
+
+/* ---------- Estados de turno ---------- */
+.etiqueta {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.etiqueta.pendiente { background: #FBE3DC; color: #B0533C; }
+.etiqueta.pisado { background: var(--rojo); color: #fff; margin-top: 4px; }
+.etiqueta.confirmado { background: #EFE6D6; color: var(--dorado); }
+.etiqueta.realizado { background: #E3EFE5; color: var(--verde); }
+.etiqueta.ausente { background: #F6E9D4; color: var(--ambar); }
+.etiqueta.cancelado { background: #EEE9E5; color: var(--gris); }
+
+/* Profesional de cada turno: un color por persona para distinguirlas de un vistazo */
+.etiqueta.profesional { background: #fff; color: var(--negro); border: 1px solid var(--dorado-claro); margin-top: 4px; }
+.etiqueta.profesional.p1 { background: #F4ECDD; color: #8A6A33; border-color: #D9BC8C; }  /* Brenda */
+.etiqueta.profesional.p2 { background: #F7E4EA; color: #9C4565; border-color: #E5B3C3; }  /* Camila */
+
+/* ---------- Ficha de un turno ---------- */
+.botonera {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 16px 0;
+}
+
+.botonera form { margin: 0; }
+
+button.boton-red { cursor: pointer; font-family: var(--sans); }
+
+.ficha-encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.ficha-encabezado h1 { margin-bottom: 4px; }
+.ficha-encabezado p { margin: 0 0 8px; }
+
+.ficha-total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 14px 20px;
+  background: #fff;
+  border: 1px solid var(--dorado);
+  outline: 1px solid var(--dorado-claro);
+  outline-offset: -5px;
+}
+
+.ficha-total span {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.ficha-total strong {
+  font-family: var(--serif);
+  font-size: 28px;
+  color: var(--dorado);
+}
+
+.ficha-total small { color: var(--gris); font-size: 14px; }
+.ficha-total .resta { color: var(--negro); }
+
+.ficha-bloque.destacado {
+  border-color: var(--dorado);
+  background: var(--crema);
+}
+
+#estado { margin: 16px 0; }
+
+/* ---------- Aviso de seña (reserva de la clienta) ---------- */
+.aviso-sena {
+  background: var(--crema);
+  border: 1px solid var(--dorado);
+  outline: 1px solid var(--dorado-claro);
+  outline-offset: -6px;
+  padding: 18px 22px;
+  margin: 20px auto;
+  max-width: 520px;
+  text-align: center;
+}
+
+.aviso-sena p { margin: 6px 0; }
+.aviso-sena .estrella { color: var(--dorado); font-size: 18px; }
+
+.alias {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+  padding: 8px 16px;
+  background: #fff;
+  border: 1px dashed var(--dorado);
+  border-radius: 30px;
+}
+
+.alias code {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.ficha-columnas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.ficha-bloque {
+  background: #fff;
+  border: 1px solid var(--dorado-claro);
+  padding: 4px 20px 20px;
+  margin-bottom: 20px;
+}
+
+.ficha-bloque h2 { font-size: 20px; margin: 16px 0 12px; }
+
+.ficha-bloque h3 {
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gris);
+  margin: 20px 0 8px;
+}
+
+.formulario.en-linea {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  max-width: none;
+}
+
+.lista-adicionales {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+}
+
+.lista-adicionales li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--crema);
+}
+
+.lista-adicionales form { margin: 0 0 0 auto; }
+
+.tenue { color: var(--gris); font-size: 15px; }
+
+/* ---------- Próximos turnos ---------- */
+.dia-titulo { font-size: 18px; margin: 28px 0 10px; }
+.dia-titulo a { color: var(--negro); text-decoration: none; }
+.dia-titulo small { font-family: var(--sans); font-weight: 300; color: var(--gris); font-size: 14px; }
+.col-hora { width: 130px; }
+
+/* Link "Ingresar" del pie: discreto */
+.pie-redes a.ingresar {
+  color: var(--gris);
+  font-size: 13px;
+  opacity: .7;
+}
+
+.acciones {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.acciones form,
+.franja form { margin: 0; }
+
+.franja {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin-right: 16px;
+}
+
+.accesos li { margin-bottom: 8px; }
+
+/* ---------- Agenda ---------- */
+.navegacion-dias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.ir-a-fecha {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+}
+
+.ir-a-fecha input {
+  padding: 6px 8px;
+  border: 1px solid var(--dorado-claro);
+  border-radius: 4px;
+  font-family: var(--sans);
+}
+
+.ir-a-fecha button {
+  padding: 6px 14px;
+  background: var(--dorado);
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+/* =========================================================
+   Reserva pública
+   ========================================================= */
+
+.pasos {
+  color: var(--dorado);
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 0;
+}
+
+/* ---------- Inicio ---------- */
+.bienvenida {
+  text-align: center;
+  margin-top: 24px;
+}
+
+/* El sello circular, con doble aro dorado como el logo */
+.sello {
+  width: 280px;
+  height: 280px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  background: var(--crema);
+  border: 1.5px solid var(--dorado);
+  outline: 1px solid var(--dorado-claro);
+  outline-offset: -12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.sello .nombre { font-size: 36px; }
+.sello .bajada { font-size: 11px; }
+
+/* ---------- Tarjetas de servicios ---------- */
+.grilla-servicios {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.servicio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--dorado);
+  outline: 1px solid var(--dorado-claro);
+  outline-offset: -6px;
+  padding: 24px 20px;
+  text-align: center;
+  border-radius: 4px;
+  color: var(--negro);
+  text-decoration: none;
+  transition: transform .15s, box-shadow .15s;
+}
+
+.servicio:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(184, 144, 79, .18);
+}
+
+.servicio .nombre { font-size: 18px; letter-spacing: 1px; }
+
+.linea {
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--dorado);
+  margin: 10px auto;
+}
+
+.detalle {
+  font-size: 15px;
+  color: var(--gris);
+}
+
+.precio {
+  color: var(--dorado);
+  font-weight: 500;
+}
+
+/* ---------- Días (medallas) ---------- */
+.grilla-dias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dia {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  border: 1px solid var(--dorado);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--negro);
+  text-decoration: none;
+  transition: background .15s, color .15s;
+}
+
+.dia .sem {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.dia .num {
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.dia .mes {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--dorado);
+}
+
+.dia:hover { background: var(--dorado); color: #fff; }
+.dia:hover .sem,
+.dia:hover .mes { color: #fff; }
+
+/* ---------- Calendario de días ---------- */
+.calendario {
+  max-width: 640px;
+  margin-bottom: 32px;
+}
+
+.mes-titulo {
+  margin: 8px 0 14px;
+  font-size: 20px;
+  color: var(--dorado);
+}
+
+.cal-grilla {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.cal-dia-semana {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gris);
+  padding-bottom: 4px;
+}
+
+.cal-dia {
+  aspect-ratio: 1;            /* siempre cuadrado -> círculo perfecto */
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+/* Día con lugar: círculo dorado clickeable */
+a.cal-dia {
+  border: 1px solid var(--dorado);
+  background: #fff;
+  color: var(--negro);
+  transition: background .15s, color .15s;
+}
+
+a.cal-dia .num {
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.1;
+}
+
+a.cal-dia .cupos {
+  font-size: 11px;
+  color: var(--dorado);
+  letter-spacing: .5px;
+}
+
+a.cal-dia:hover {
+  background: var(--dorado);
+  color: #fff;
+}
+
+a.cal-dia:hover .cupos { color: #fff; }
+
+/* Día sin lugar: solo el número, apagado */
+.cal-dia.sin-lugar {
+  color: #C9C0B8;
+  font-family: var(--serif);
+  font-size: 18px;
+}
+
+.referencia {
+  font-size: 14px;
+  color: var(--gris);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.referencia .punto {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--dorado);
+  background: #fff;
+}
+
+/* Foco del teclado/navegador en dorado (en vez del borde negro) */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--dorado);
+  outline-offset: 2px;
+}
+
+/* ---------- Horarios ---------- */
+.grilla-horas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hora {
+  padding: 10px 20px;
+  border: 1px solid var(--dorado);
+  border-radius: 30px;
+  background: #fff;
+  font-family: var(--serif);
+  letter-spacing: 1px;
+  color: var(--negro);
+  text-decoration: none;
+  transition: background .15s, color .15s;
+}
+
+.hora:hover { background: var(--dorado); color: #fff; }
+
+/* ---------- Resumen y confirmación ---------- */
+.resumen {
+  background: #fff;
+  border: 1px solid var(--dorado-claro);
+  border-left: 3px solid var(--dorado);
+  padding: 12px 16px;
+  margin: 16px 0 24px;
+}
+
+.confirmacion { text-align: center; }
+
+.estrella-grande {
+  font-size: 32px;
+  color: var(--dorado);
+}
+
+.confirmacion h1 { margin-top: 4px; }
+
+.tarjeta-turno {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-width: 380px;
+  margin: 20px auto;
+  padding: 26px 20px;
+  background: #fff;
+  border: 1px solid var(--dorado);
+  outline: 1px solid var(--dorado-claro);
+  outline-offset: -6px;
+  border-radius: 4px;
+}
+
+.tarjeta-turno .nombre { font-size: 20px; }
+
+/* ---------- Íconos ---------- */
+.icono {
+  width: 18px;
+  height: 18px;
+  vertical-align: -3px;
+}
+
+/* ---------- Inicio: portada ---------- */
+.portada {
+  text-align: center;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--dorado-claro);
+}
+
+.lema {
+  font-size: 18px;
+  color: var(--gris);
+}
+
+.redes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.boton-red {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 20px;
+  border: 1px solid var(--dorado);
+  border-radius: 30px;
+  background: #fff;
+  color: var(--negro);
+  text-decoration: none;
+  letter-spacing: 1px;
+  font-size: 15px;
+  transition: background .15s, color .15s;
+}
+
+.boton-red .icono { color: var(--dorado); }
+
+.boton-red:hover { background: var(--dorado); color: #fff; }
+.boton-red:hover .icono { color: #fff; }
+
+/* ---------- Inicio: secciones ---------- */
+.seccion {
+  margin-top: 44px;
+  padding-bottom: 44px;
+  border-bottom: 1px solid var(--dorado-claro);
+}
+
+.seccion:last-child { border-bottom: none; }
+
+/* Divisor entre secciones: línea dorada con la estrellita del logo en el centro
+   (reemplaza la línea simple). Se dibuja con un solo pseudo-elemento: el adorno + dos líneas. */
+.portada,
+.seccion { border-bottom: none; padding-bottom: 0; }
+
+.portada::after,
+.seccion:not(:last-child)::after {
+  content: "";
+  display: block;
+  grid-column: 1 / -1;      /* en la portada (que es una grilla) ocupa todo el ancho */
+  height: 26px;
+  margin-top: 44px;
+  background:
+    url("../img/adorno-estrella.svg") center / auto 26px no-repeat,
+    linear-gradient(var(--dorado-claro), var(--dorado-claro)) left center / calc(50% - 20px) 1px no-repeat,
+    linear-gradient(var(--dorado-claro), var(--dorado-claro)) right center / calc(50% - 20px) 1px no-repeat;
+}
+
+/* La grilla de la portada ya deja espacio arriba */
+.portada.brenda::after { margin-top: 4px; }
+
+.centrado { text-align: center; }
+
+/* ---------- Bandas de fotos que se deslizan ---------- */
+.banda {
+  overflow: hidden;
+  margin: 0 0 24px;
+  /* Las puntas se desvanecen hacia el fondo */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.banda-pista {
+  --ancho-foto: 210px;
+  --separacion: 14px;
+  display: flex;
+  gap: var(--separacion);
+  width: max-content;
+  /* Más fotos = vuelta más larga, así la velocidad es siempre la misma */
+  animation: deslizar calc(var(--cantidad) * 4s) linear infinite;
+}
+
+.banda:hover .banda-pista { animation-play-state: paused; }
+
+/* Se mueve exactamente el largo de una vuelta (la mitad de la pista) */
+@keyframes deslizar {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-1 * var(--cantidad) * (var(--ancho-foto) + var(--separacion)))); }
+}
+
+/* Cada foto: rectángulo vertical con marco dorado */
+.foto {
+  flex: 0 0 var(--ancho-foto);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--dorado);
+  padding: 5px;
+  background: #fff;
+}
+
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;    /* recorta para llenar el marco sin deformar */
+  display: block;
+  transition: transform .3s;
+}
+
+.foto:hover img { transform: scale(1.05); }
+
+/* Si la persona pidió "reducir movimiento" en su sistema: sin animación, se desliza con el dedo */
+@media (prefers-reduced-motion: reduce) {
+  .banda { overflow-x: auto; }
+  .banda-pista { animation: none; }
+}
+
+.banda-cursos { margin-top: 32px; }
+
+/* ---------- Conocé a Brenda ---------- */
+.brenda {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+/* Marco de la foto: caja 3:4 con la línea del arco dibujada (con las hojas) y la foto adentro.
+   El dibujo usa una grilla de 300 x 400; la foto queda 8 de esas unidades hacia adentro. */
+.brenda-marco {
+  position: relative;
+  aspect-ratio: 3 / 4;
+}
+
+.marco-hojas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;       /* las hojas salen un poco por fuera de la caja */
+  fill: none;
+  stroke: var(--dorado);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Foto en forma de arco con su filete dorado (8/400 = 2% arriba y abajo, 8/300 ≈ 2,67% a los costados) */
+.brenda-foto {
+  position: absolute;
+  top: 2%;
+  bottom: 2%;
+  left: 2.67%;
+  right: 2.67%;
+  border-radius: 999px 999px 0 0;   /* número grande = semicírculo arriba, del ancho que tenga */
+  border: 1px solid var(--dorado);
+  overflow: hidden;
+}
+
+.brenda-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.brenda-texto h2 {
+  margin: 0;
+  font-size: 34px;
+}
+
+.linea.izquierda { margin: 12px 0; }
+
+/* Brenda como portada del inicio */
+.portada.brenda { text-align: left; padding-top: 8px; }
+.brenda-texto h1 { margin: 0; font-size: 44px; }
+.redes.izquierda { justify-content: flex-start; }
+
+/* Link "Reservar turno" del menú de visitantes */
+.menu a.menu-destacado {
+  color: var(--dorado);
+  font-weight: 500;
+  border-bottom-color: var(--dorado);
+}
+
+.turnero-llamada { margin-top: 28px; }
+
+.presentacion-texto { line-height: 1.6; margin: 0 0 12px; max-width: 520px; }
+
+/* ---------- Mi propósito (texto de Brenda) ---------- */
+.proposito p { max-width: 640px; margin: 0 auto 16px; line-height: 1.7; text-align: center; }
+
+.proposito .frase {
+  max-width: 680px;
+  margin: 30px auto;
+  padding: 26px 30px;
+  font-family: var(--sans);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 23px;
+  line-height: 1.55;
+  text-align: center;
+  color: var(--negro);
+  border-top: 1px solid var(--dorado);
+  border-bottom: 1px solid var(--dorado);
+  position: relative;
+}
+
+/* Comillas doradas grandes */
+.proposito .frase::before {
+  content: "“";
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 12px;
+  background: var(--crema-claro);
+  font-family: Georgia, serif;
+  font-style: normal;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--dorado);
+}
+
+.proposito .cierre { font-style: italic; }
+
+.proposito .firma {
+  font-family: var(--serif);
+  font-size: 22px;
+  letter-spacing: 3px;
+  color: var(--dorado);
+}
+
+/* Presentación de Camila (sección Servicios del inicio) */
+.presentacion {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: 560px;
+  margin: 8px auto 28px;
+  padding: 20px 24px;
+  background: #fff;
+  border: 1px solid var(--dorado);
+  outline: 1px solid var(--dorado-claro);
+  outline-offset: -6px;
+}
+
+.presentacion h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 28px;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+.presentacion .rol { margin: 4px 0 0; }
+
+.presentacion-foto {
+  flex: none;            /* tamaño fijo: siempre círculo, también en el celular */
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--dorado);
+  outline: 1px solid var(--dorado-claro);
+  outline-offset: 4px;
+  background: var(--crema);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.presentacion-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.presentacion-foto .inicial { font-family: var(--serif); font-size: 48px; color: var(--dorado); }
+
+.rol {
+  color: var(--gris);
+  letter-spacing: 1px;
+}
+
+/* ---------- Inicio: academia ---------- */
+
+.titulo-seccion {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.titulo-seccion h2 { margin: 0 0 6px; font-size: 28px; }
+.titulo-seccion p { margin: 0; color: var(--gris); }
+
+.curso { gap: 0; }
+
+.curso .detalle { margin-bottom: 16px; }
+
+.boton.chico {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 18px;
+  font-size: 14px;
+}
+
+/* ---------- Pie de página ---------- */
+.pie {
+  background: var(--crema);
+  border-top: 1px solid var(--dorado-claro);
+  padding: 20px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.pie .nombre { font-size: 16px; }
+
+.pie-redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.pie-redes a {
+  color: var(--negro);
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.pie-redes a:hover { color: var(--dorado); }
+.pie-redes .icono { color: var(--dorado); }
+
+/* =========================================================
+   Academia: cursos
+   ========================================================= */
+
+/* ---------- Flyers (foto de fondo + nombre en dorado) ---------- */
+.grilla-flyers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+  margin-bottom: 32px;
+}
+
+.flyer {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--negro);
+  border: 1px solid var(--dorado);
+  text-decoration: none;
+  color: #fff;
+}
+
+/* Filete dorado por dentro de la foto, como un marco de flyer */
+.flyer::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(217, 188, 140, .75);
+  pointer-events: none;
+}
+
+.flyer img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s;
+}
+
+a.flyer:hover img { transform: scale(1.05); }
+
+/* Sin foto: fondo negro con el logo arriba */
+.flyer-sin-foto {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  padding-top: 18%;
+}
+
+.flyer-sin-foto img { position: static; width: 46%; height: auto; }
+
+/* Velo oscuro de abajo hacia arriba: hace que las letras se lean sobre cualquier foto */
+.flyer-velo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20, 18, 17, .94) 0%, rgba(20, 18, 17, .8) 38%, rgba(20, 18, 17, .35) 60%, rgba(20, 18, 17, 0) 78%);
+}
+
+.flyer-modalidad {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  padding: 3px 12px;
+  border: 1px solid var(--dorado-claro);
+  border-radius: 20px;
+  background: rgba(20, 18, 17, .55);
+  color: var(--dorado-claro);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.flyer-texto {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px 20px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.flyer-pre {
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--crema);
+}
+
+/* Letras doradas con brillo metálico */
+.flyer-nombre {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: 1px;
+  margin-top: 4px;
+  background: linear-gradient(180deg, #F6E3B4 0%, #D9B26A 45%, #A97E3A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .6));
+}
+
+.flyer-linea {
+  width: 40px;
+  height: 1px;
+  background: var(--dorado-claro);
+  margin: 10px 0 8px;
+}
+
+.flyer-precio {
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: var(--crema);
+}
+
+.subtitulo-cursos {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--dorado);
+  text-align: center;
+  margin: 8px 0 18px;
+}
+
+/* Etiqueta de modalidad (página del curso y panel) */
+.etiqueta.modalidad.presencial { background: #F4ECDD; color: #8A6A33; }
+.etiqueta.modalidad.online { background: var(--negro); color: var(--dorado-claro); }
+
+/* ---------- Página de un curso ---------- */
+.curso-ficha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 40px;
+  align-items: start;
+  margin-top: 8px;
+}
+
+.curso-ficha-flyer .flyer { max-width: 440px; }
+
+.curso-ficha-info h1 { margin: 10px 0 0; font-size: 38px; line-height: 1.15; }
+
+.curso-precio {
+  font-family: var(--serif);
+  font-size: 30px;
+  color: var(--dorado);
+  margin: 8px 0 16px;
+}
+
+.curso-datos {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px;
+  border-top: 1px solid var(--dorado-claro);
+}
+
+.curso-datos li {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--dorado-claro);
+}
+
+.curso-datos span {
+  flex: 0 0 110px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gris);
+  padding-top: 3px;
+}
+
+.curso-descripcion { margin-top: 18px; }
+
+/* Galería de fotos de ejemplo del curso (usa el mismo marco dorado que las bandas de fotos) */
+.curso-galeria { margin-top: 40px; text-align: center; }
+.curso-galeria h2 { font-size: 22px; margin: 0 0 16px; }
+
+.galeria {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.galeria .foto { flex: 0 1 240px; }
+
+/* Panel: miniaturas de las fotos de ejemplo */
+.ejemplos-panel { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 20px; }
+.ejemplo-panel { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.ejemplo-panel img { width: 110px; height: 138px; object-fit: cover; border: 1px solid var(--dorado-claro); }
+.ejemplo-panel form { margin: 0; }
+
+/* Condiciones (seña, materiales): recuadro crema destacado junto al precio */
+.curso-condiciones {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 10px 16px;
+  background: var(--crema);
+  border-left: 3px solid var(--dorado);
+}
+
+.curso-condiciones li { padding: 3px 0; font-weight: 500; }
+
+.curso-listas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  align-items: start;      /* cada recuadro con su propia altura */
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.curso-lista {
+  background: #fff;
+  border: 1px solid var(--dorado);
+  outline: 1px solid var(--dorado-claro);
+  outline-offset: -6px;
+  padding: 6px 26px 18px;
+}
+
+.curso-lista h2 { font-size: 20px; margin: 18px 0 10px; }
+
+.curso-lista ul { list-style: none; padding: 0; margin: 0; }
+
+.curso-lista li {
+  position: relative;
+  padding: 7px 0 7px 24px;
+  border-bottom: 1px solid var(--crema);
+}
+
+.curso-lista li:last-child { border-bottom: none; }
+
+/* Viñeta: la estrellita del logo */
+.curso-lista li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  color: var(--dorado);
+  font-size: 13px;
+}
+
+/* ---------- Servicios del estudio: en una línea, separados por la estrellita ---------- */
+.lista-servicios {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 0;
+  max-width: 760px;
+  margin: 8px auto 30px;
+  padding: 0;
+}
+
+.lista-servicios li {
+  font-family: var(--serif);
+  font-size: 17px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;      /* un servicio nunca se corta en dos renglones */
+}
+
+/* Estrellita dorada entre un servicio y el siguiente */
+.lista-servicios li + li::before {
+  content: "✦";
+  margin: 0 16px;
+  font-size: 12px;
+  color: var(--dorado);
+  vertical-align: 2px;
+}
+
+/* ---------- Botón flotante de WhatsApp ---------- */
+.whatsapp-flotante {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25D366;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+  transition: transform .15s;
+}
+
+.whatsapp-flotante:hover { transform: scale(1.08); }
+.whatsapp-flotante .icono { width: 30px; height: 30px; vertical-align: 0; }
+
+/* ---------- Panel: formulario y lista de cursos ---------- */
+.formulario.formulario-ancho { max-width: 620px; }
+.campo-foto { display: flex; flex-direction: column; gap: 6px; }
+.campo-titulo { font-size: 15px; color: var(--gris); }
+.foto-actual { max-width: 180px; border: 1px solid var(--dorado-claro); }
+.miniatura { width: 56px; height: 70px; object-fit: cover; border: 1px solid var(--dorado-claro); display: block; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 520px) {
+  .sello { width: 230px; height: 230px; }
+  .sello .nombre { font-size: 28px; }
+  .dia { width: 74px; height: 74px; }
+  .dia .num { font-size: 22px; }
+  .fila { flex-direction: column; }
+  /* En el celular los círculos son chicos: mostramos solo el número de turnos */
+  .cal-grilla { gap: 4px; }
+  a.cal-dia .num { font-size: 17px; }
+  a.cal-dia .cupos .palabra { display: none; }
+  .banda-pista { --ancho-foto: 150px; --separacion: 10px; }
+  .brenda { grid-template-columns: 1fr; text-align: center; gap: 24px; }
+  .brenda-marco { max-width: 260px; width: 100%; margin: 0 auto; }
+  .linea.izquierda { margin: 12px auto; }
+  .portada.brenda { text-align: center; }
+  .redes.izquierda { justify-content: center; }
+  .brenda-texto h1 { font-size: 38px; }
+  .presentacion { flex-direction: column; text-align: center; gap: 14px; }
+  .marca .logo { height: 52px; }
+  .marca .nombre { font-size: 20px; }
+  .cal-dia.sin-lugar { font-size: 16px; }
+
+  /* ---- Reserva más cómoda en el celular: letra más legible y botones para el dedo ---- */
+  body { font-weight: 400; }                 /* la letra finita cuesta leerla en pantalla chica */
+  .contenido { padding: 0 12px; }            /* un poco más de lugar para el calendario */
+  .pasos { font-size: 14px; letter-spacing: 2px; }
+  .volver { font-size: 16px; }
+  .referencia { font-size: 15px; }
+
+  /* Calendario: círculos lo más grandes posible y números legibles */
+  .cal-grilla { gap: 3px; }
+  .cal-dia-semana { font-size: 12px; letter-spacing: 1px; }
+  a.cal-dia .num { font-size: 20px; font-weight: 500; }
+  a.cal-dia .cupos { font-size: 13px; font-weight: 500; }
+
+  /* Horarios: 3 por fila, botones grandes */
+  .grilla-horas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .hora { padding: 14px 0; text-align: center; font-size: 19px; }
+
+  /* Formulario: ocupa todo el ancho y el botón es grande */
+  .formulario { max-width: none; }
+  .formulario label { font-size: 16px; }
+  .formulario input,
+  .formulario select { padding: 12px; font-size: 17px; }
+  .formulario button { align-self: stretch; padding: 14px; font-size: 17px; }
+
+  /* ---- Cursos en el celular: flyers de a dos, letras ajustadas ---- */
+  .grilla-flyers { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .flyer::after { inset: 5px; }
+  .flyer-modalidad { top: 10px; left: 10px; font-size: 9px; letter-spacing: 1px; padding: 2px 8px; }
+  .flyer-texto { padding: 12px 10px 16px; }
+  .flyer-pre { font-size: 9px; letter-spacing: 3px; }
+  .flyer-nombre { font-size: 15px; }
+  .flyer-linea { margin: 7px 0 5px; }
+  .flyer-precio { font-size: 13px; }
+
+  .curso-ficha { grid-template-columns: 1fr; gap: 24px; }
+  .curso-ficha-flyer .flyer { max-width: 320px; margin: 0 auto; }
+  .curso-ficha-flyer .flyer-nombre { font-size: 24px; }
+  .curso-ficha-info h1 { font-size: 30px; }
+  .curso-datos span { flex-basis: 90px; }
+  .boton.grande { padding: 14px 24px; }
+
+  .lista-servicios li { font-size: 14px; }
+  .lista-servicios li + li::before { margin: 0 10px; font-size: 10px; }
+
+  .presentacion-texto { margin-left: auto; margin-right: auto; }
+  .galeria { gap: 10px; }
+  .galeria .foto { flex: 0 1 calc(50% - 5px); }
+  .proposito .frase { font-size: 18px; padding: 24px 6px; }
+}
